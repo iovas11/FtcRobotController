@@ -68,14 +68,14 @@ public class Robot extends  LinearOpMode {
 
         while (opModeIsActive()) {
             double y = -gamepad1.left_stick_y;
-            double x = -gamepad1.left_stick_x;
+            double x = gamepad1.left_stick_x;
             double rx = gamepad1.right_stick_x;
 
-            double denominator = Math.max(Math.abs(y) + Math.abs(x) + Math.abs(rx), 1.0);
-            double frontLeftPower = (y + x + rx) / denominator;
-            double backLeftPower = (y - x + rx) / denominator;
-            double frontRightPower = (y - x - rx) / denominator;
-            double backRightPower = (y + x - rx) / denominator;
+
+            double frontLeftPower = (y + x + rx);
+            double backLeftPower = (y - x + rx);
+            double frontRightPower = (y - x - rx);
+            double backRightPower = (y + x - rx);
 
             leftFront.setPower(frontLeftPower);
             leftBack.setPower(backLeftPower);
@@ -83,21 +83,25 @@ public class Robot extends  LinearOpMode {
             rightBack.setPower(backRightPower);
 
 
-
-        if (gamepad1.triangle) {
-            turretMotor.setPower(0.6);
-            shooterMotor.setPower(0.6);
-            intakeMotor.setPower(-1.0);
-            transferMotor.setPower(1.0);
-        } else if (gamepad1.circle) {
-            turretMotor.setPower(0.0);
-            shooterMotor.setPower(0.0);
-            intakeMotor.setPower(0.0);
-            transferMotor.setPower(0.0);
-            servoInel.setPosition(0.5);
-        } else if (gamepad1.x) {
-            servoInel.setPosition(0.0);
+            if (gamepad1.triangle) {
+                turretMotor.setPower(0.6);
+                shooterMotor.setPower(0.6);
+                transferMotor.setPower(1.0);
+                servoInel.setPosition(0.8);
+            } else if (gamepad1.circle) {
+                turretMotor.setPower(0.0);
+                shooterMotor.setPower(0.0);
+                transferMotor.setPower(0.0);
+                servoInel.setPosition(0.5);
+            } else if (gamepad1.x) {
+                servoInel.setPosition(0.2);
+            } else if (gamepad1.right_bumper) {
+                intakeMotor.setPower(-1.0);
+            } else if (gamepad1.left_bumper) {
+                intakeMotor.setPower(1.0);
+            } else {
+                intakeMotor.setPower(0.0);
+            }
         }
     }
-}
 }

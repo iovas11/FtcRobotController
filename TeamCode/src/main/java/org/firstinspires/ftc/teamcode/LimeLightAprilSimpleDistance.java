@@ -10,7 +10,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.Pose3D;
 import org.firstinspires.ftc.robotcore.external.navigation.YawPitchRollAngles;
 import org.firstinspires.ftc.teamcode.mechanisms.TestBench;
 
-@TeleOp
+
 public class LimeLightAprilSimpleDistance extends OpMode {
     private Limelight3A limelight3A;
     TestBench bench = new TestBench();

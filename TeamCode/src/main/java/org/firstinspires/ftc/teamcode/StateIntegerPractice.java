@@ -4,7 +4,6 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
 import org.firstinspires.ftc.teamcode.mechanisms.TestBench;
-@Autonomous
 public class StateIntegerPractice extends OpMode {
     TestBench bench = new TestBench();
     enum State {

@@ -5,7 +5,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.mechanisms.TestBenchServo;
 
-@TeleOp
+
 public class ServoExamples extends OpMode {
     TestBenchServo bench = new TestBenchServo();
     double leftTrigger, rightTrigger;

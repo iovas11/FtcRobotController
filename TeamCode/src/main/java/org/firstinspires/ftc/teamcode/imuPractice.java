@@ -7,7 +7,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.mechanisms.TestBenchIMU;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
-@TeleOp
+
 public class imuPractice extends OpMode {
     TestBenchIMU bench = new TestBenchIMU();
     double heading;

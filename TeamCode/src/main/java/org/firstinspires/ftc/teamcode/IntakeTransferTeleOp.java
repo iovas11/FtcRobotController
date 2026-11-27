@@ -7,7 +7,6 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.sun.tools.javac.tree.DCTree;
 
-@TeleOp (name = "intakeTransferTeleOp", group = "linear OpMode")
 public class IntakeTransferTeleOp extends LinearOpMode {
 
     private DcMotor motorIntake = null;

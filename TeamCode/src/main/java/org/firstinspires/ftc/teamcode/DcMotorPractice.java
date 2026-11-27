@@ -7,7 +7,7 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import org.firstinspires.ftc.teamcode.mechanisms.TestBench;
 import org.firstinspires.ftc.teamcode.mechanisms.TestBench1;
 
-@TeleOp
+
 public class DcMotorPractice extends OpMode {
     TestBench bench = new TestBench();
 

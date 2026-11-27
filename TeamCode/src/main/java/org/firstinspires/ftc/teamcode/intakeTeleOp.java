@@ -5,7 +5,6 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 
 
-@TeleOp (name = "intake teleop", group = "liniar OpMode")
     public class intakeTeleOp extends LinearOpMode {
         private DcMotor motorIntake = null  ;
 
