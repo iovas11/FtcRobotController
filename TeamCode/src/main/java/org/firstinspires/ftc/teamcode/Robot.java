@@ -7,7 +7,7 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.Servo;
 
-@TeleOp(name = "TeleOp: Control Tureta si Shooter", group="TeleOp")
+@TeleOp
 public class Robot extends  LinearOpMode {
 
     private DcMotorEx shooterMotor;
@@ -23,10 +23,10 @@ public class Robot extends  LinearOpMode {
     @Override
     public void runOpMode() throws InterruptedException {
 
-        leftFront = hardwareMap.get(DcMotorEx.class, "leftFront");
-        rightFront = hardwareMap.get(DcMotorEx.class, "rightFront");
-        leftBack = hardwareMap.get(DcMotorEx.class, "leftBack");
-        rightBack = hardwareMap.get(DcMotorEx.class, "rightBack");
+        leftFront = hardwareMap.get(DcMotorEx.class, "FL");
+        rightFront = hardwareMap.get(DcMotorEx.class, "FR");
+        leftBack = hardwareMap.get(DcMotorEx.class, "BL");
+        rightBack = hardwareMap.get(DcMotorEx.class, "BR");
 
         leftFront.setDirection(DcMotorSimple.Direction.REVERSE);
         leftBack.setDirection(DcMotorSimple.Direction.REVERSE);
@@ -40,10 +40,10 @@ public class Robot extends  LinearOpMode {
 
         servoInel = hardwareMap.get(Servo.class, "servoInel");
 
-        turretMotor = hardwareMap.get(DcMotorEx.class,  "MotorOuttake2");
+
         intakeMotor = hardwareMap.get(DcMotorEx.class, "MotorIntake");
-        transferMotor= hardwareMap.get(DcMotorEx.class, "MotorTransfer");
-        shooterMotor = hardwareMap.get(DcMotorEx.class, "MotorOuttake1");
+        transferMotor = hardwareMap.get(DcMotorEx.class, "MotorTransfer");
+
 
         intakeMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         intakeMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
@@ -67,9 +67,8 @@ public class Robot extends  LinearOpMode {
         waitForStart();
 
         while (opModeIsActive()) {
-
-            double y =-gamepad1.left_stick_y;
-            double x = gamepad1.left_stick_x;
+            double y = -gamepad1.left_stick_y;
+            double x = -gamepad1.left_stick_x;
             double rx = gamepad1.right_stick_x;
 
             double denominator = Math.max(Math.abs(y) + Math.abs(x) + Math.abs(rx), 1.0);
@@ -83,27 +82,22 @@ public class Robot extends  LinearOpMode {
             rightFront.setPower(frontRightPower);
             rightBack.setPower(backRightPower);
 
-            if (gamepad1.triangle) {
-                turretMotor.setPower(0.6);
-                shooterMotor.setPower(0.6);
-                intakeMotor.setPower(-1.0);
-                transferMotor.setPower(1.0);
 
 
-            } else if (gamepad1.circle) {
-                turretMotor.setPower(0.0);
-                shooterMotor.setPower(0.0);
-                intakeMotor.setPower(0.0);
-                transferMotor.setPower(0.0);
-
-                servoInel.setPosition(0.5);
-            }else if (gamepad1.x) {
-                servoInel.setPosition(0.0);
-            }
-
-            telemetry.addData("Putere Tureta", turretMotor.getPower());
-            telemetry.addData("Putere Shooter", shooterMotor.getPower());
-            telemetry.update();
+        if (gamepad1.triangle) {
+            turretMotor.setPower(0.6);
+            shooterMotor.setPower(0.6);
+            intakeMotor.setPower(-1.0);
+            transferMotor.setPower(1.0);
+        } else if (gamepad1.circle) {
+            turretMotor.setPower(0.0);
+            shooterMotor.setPower(0.0);
+            intakeMotor.setPower(0.0);
+            transferMotor.setPower(0.0);
+            servoInel.setPosition(0.5);
+        } else if (gamepad1.x) {
+            servoInel.setPosition(0.0);
         }
     }
+}
 }

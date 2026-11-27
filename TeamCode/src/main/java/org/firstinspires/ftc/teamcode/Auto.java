@@ -24,7 +24,7 @@ public class Auto extends LinearOpMode {
         rightRear = hardwareMap.get(DcMotor.class, "right_rear_drive");
 
         motorIntake = hardwareMap.get(DcMotor.class, "MotorIntake");
-        servoPreload = hardwareMap.get((Class<? extends Servo>) DcMotor.class, "servo_preload");
+        servoPreload = hardwareMap.get((Class<? extends Servo>) Servo.class, "servo_preload");
 
         leftFront.setDirection(DcMotor.Direction.REVERSE);
         leftRear.setDirection(DcMotor.Direction.REVERSE);
