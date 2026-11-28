@@ -25,21 +25,13 @@ public class PIDController {
         this.previousError= 0.0;
     }
     public double calculateOutput(double currentValue , double deltaTime) {
+        if (deltaTime <= 0) return 0.0;
         double error = target - currentValue;
-
-
-        double proportionalTerm= kp*error;
-
-
+        double proportionalTerm = kp * error;
         integral += error * deltaTime;
         double integralTerm = ki * integral;
-
-
-        double derivatimeTerm = kd*((error-previousError)/deltaTime);
-
-        double output = proportionalTerm + integralTerm + derivatimeTerm;
-
-
+        double derivativeTerm = kd * ((error - previousError) / deltaTime);
+        double output = proportionalTerm + integralTerm + derivativeTerm;
         previousError = error;
         return output;
     }
