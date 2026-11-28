@@ -7,13 +7,14 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.Servo;
+import com.qualcomm.robotcore.util.ElapsedTime;
 
 @Config
 @TeleOp
 public class Robot extends LinearOpMode {
 
-    public static double SHOOTER_POWER = 0.68;
-    public static double TURRET_POWER = 0.68;
+    public static double SHOOTER_POWER = 0.75;
+    public static double TURRET_POWER = 0.75;
 
     public static double TRANSFER_POWER = 1;
 
@@ -24,9 +25,12 @@ public class Robot extends LinearOpMode {
 
 
     public static double kP = 0.00;
-    public static double kS = 0.00;
-    public static double kV = 0.0000;
+    public static double kI = 0.00;
+    public static double kD = 0.0000;
     public static int velocityTolerance = 25;
+
+    private ElapsedTime timer;
+    private boolean isShooting = false;
 
     private DcMotorEx shooterMotor;
     private DcMotorEx turretMotor;
@@ -78,12 +82,19 @@ public class Robot extends LinearOpMode {
         turretMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         turretMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
+
+        timer = new ElapsedTime();
+
+
         telemetry.addData("Status", "Robotul este pregatit. Apasa START.");
         telemetry.update();
 
         waitForStart();
 
         while (opModeIsActive()) {
+            double deltaTime = timer.seconds();
+            timer.reset();
+
             double y = -gamepad1.left_stick_y;
             double x = -gamepad1.left_stick_x;
             double rx = gamepad1.right_stick_x;
@@ -99,12 +110,15 @@ public class Robot extends LinearOpMode {
             rightBack.setPower(backRightPower);
 
             if (gamepad1.triangle) {
+                if (!isShooting) {
+                    isShooting = true;
+                }
                 turretMotor.setPower(TURRET_POWER);
-                shooterMotor.setPower(SHOOTER_POWER);
                 transferMotor.setPower(TRANSFER_POWER);
                 servoInel.setPosition(0.8);
                 intakeMotor.setPower(-1);
             } else if (gamepad1.circle) {
+                isShooting = false;
                 turretMotor.setPower(0.0);
                 shooterMotor.setPower(0.0);
                 transferMotor.setPower(0.0);
@@ -116,9 +130,8 @@ public class Robot extends LinearOpMode {
                 intakeMotor.setPower(-1.0);
             } else if (gamepad1.left_bumper) {
                 intakeMotor.setPower(1.0);
-            } else {
-
             }
+
 
 
             telemetry.addData("Shooter Velocity", shooterMotor.getPower());
