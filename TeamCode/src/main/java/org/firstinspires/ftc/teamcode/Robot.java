@@ -67,16 +67,29 @@ public class Robot extends  LinearOpMode {
         shooterMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         shooterMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
 
+        turretMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        turretMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        turretMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+
+        turretPID = new PIDController(KP, KI, KD);
+        pidTimer = new ElapsedTime();
+
         turretMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         turretMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
         telemetry.addData("Status", "Robotul este pregatit. Apasa START.");
         telemetry.update();
 
+        pidTimer.reset();
+        turretPID.setTarget(0);
+
 
         waitForStart();
 
         while (opModeIsActive()) {
+            double deltaTime = pidTimer.seconds();
+            pidTimer.reset();
+
             double y = -gamepad1.left_stick_y;
             double x = -gamepad1.left_stick_x;
             double rx = gamepad1.right_stick_x;
@@ -94,12 +107,14 @@ public class Robot extends  LinearOpMode {
 
 
             if (gamepad1.triangle) {
+                turretPID.setTarget(TURRET_TARGET);
                 turretMotor.setPower(0.6);
-                shooterMotor.setPower(0.8);
+                shooterMotor.setPower(0.7);
                 transferMotor.setPower(1.0);
                 servoInel.setPosition(0.8);
                 intakeMotor.setPower(-0.8);
             } else if (gamepad1.circle) {
+                turretPID.setTarget(0);
                 turretMotor.setPower(0.0);
                 shooterMotor.setPower(0.0);
                 transferMotor.setPower(0.0);
@@ -113,6 +128,15 @@ public class Robot extends  LinearOpMode {
             } else {
                 intakeMotor.setPower(0.0);
             }
+            if (deltaTime > 0) {
+                double currentTurretPos = turretMotor.getCurrentPosition();
+                double turretPower = turretPID.calculateOutput(currentTurretPos, deltaTime);
+                turretMotor.setPower(turretPower);
+            }
         }
+
+        telemetry.addData("Pozitie Tureta", turretMotor.getCurrentPosition());
+        telemetry.addData("Putere Tureta", turretMotor.getPower());
+        telemetry.update();
     }
 }
