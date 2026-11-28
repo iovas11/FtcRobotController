@@ -1,14 +1,24 @@
 package org.firstinspires.ftc.teamcode;
 
+import com.acmerobotics.dashboard.config.Config;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.Servo;
+import com.qualcomm.robotcore.util.ElapsedTime;
 
+@Config
 @TeleOp
 public class Robot extends  LinearOpMode {
+
+    public static double KP = 0.005;
+    public static double KI = 0.0;
+    public static double KD = 0.0001;
+    public static double TURRET_TARGET = 500.0;
+    private PIDController turretPID;
+    private ElapsedTime pidTimer;
 
     private DcMotorEx shooterMotor;
     private DcMotorEx turretMotor;
@@ -68,7 +78,7 @@ public class Robot extends  LinearOpMode {
 
         while (opModeIsActive()) {
             double y = -gamepad1.left_stick_y;
-            double x = gamepad1.left_stick_x;
+            double x = -gamepad1.left_stick_x;
             double rx = gamepad1.right_stick_x;
 
 
@@ -85,9 +95,10 @@ public class Robot extends  LinearOpMode {
 
             if (gamepad1.triangle) {
                 turretMotor.setPower(0.6);
-                shooterMotor.setPower(0.6);
+                shooterMotor.setPower(0.8);
                 transferMotor.setPower(1.0);
                 servoInel.setPosition(0.8);
+                intakeMotor.setPower(-0.8);
             } else if (gamepad1.circle) {
                 turretMotor.setPower(0.0);
                 shooterMotor.setPower(0.0);

@@ -2,13 +2,13 @@ package org.firstinspires.ftc.teamcode;
 
 
 public class PIDController {
-    private double kp; //proportional gain
-    private double ki; //integral gain
-    private double kd; // derivative gain
+    private double kp;
+    private double ki;
+    private double kd;
 
-    private double target; //setpoint
-    private double integral; // integral term accumulation
-    private double previousError; //previous error value
+    private double target;
+    private double integral;
+    private double previousError;
 
     public PIDController(double kp, double ki, double kd) {
         this.kp = kp;
@@ -27,20 +27,19 @@ public class PIDController {
     public double calculateOutput(double currentValue , double deltaTime) {
         double error = target - currentValue;
 
-        //proportional term
+
         double proportionalTerm= kp*error;
 
-        //integral term
+
         integral += error * deltaTime;
         double integralTerm = ki * integral;
 
-        //derivative term
+
         double derivatimeTerm = kd*((error-previousError)/deltaTime);
 
-        //Calculate the output value
         double output = proportionalTerm + integralTerm + derivatimeTerm;
 
-        //update previous error value
+
         previousError = error;
         return output;
     }
