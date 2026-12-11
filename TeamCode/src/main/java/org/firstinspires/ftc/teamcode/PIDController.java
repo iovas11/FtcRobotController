@@ -2,13 +2,13 @@ package org.firstinspires.ftc.teamcode;
 
 
 public class PIDController {
-    private double kp;
-    private double ki;
-    private double kd;
+    public double kp;
+    public double ki;
+    public double kd;
 
-    private double target;
-    private double integral;
-    private double previousError;
+    public double target;
+    public double integral;
+    public double previousError;
 
     public PIDController(double kp, double ki, double kd) {
         this.kp = kp;

@@ -1,5 +1,5 @@
 package org.firstinspires.ftc.teamcode;
-
+import com.acmerobotics.dashboard.config.Config;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
@@ -7,6 +7,8 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
+
+@Config
 
 @TeleOp
 public class Robot extends LinearOpMode {
@@ -83,10 +85,6 @@ public class Robot extends LinearOpMode {
 
         timer = new ElapsedTime();
 
-
-        telemetry.addData("Status", "Robotul este pregatit. Apasa START.");
-        telemetry.update();
-
         waitForStart();
 
         while (opModeIsActive()) {
@@ -97,10 +95,12 @@ public class Robot extends LinearOpMode {
             double x = -gamepad1.left_stick_x;
             double rx = gamepad1.right_stick_x;
 
-            double frontLeftPower = (y + x + rx);
-            double backLeftPower = (y - x + rx);
-            double frontRightPower = (y - x - rx);
-            double backRightPower = (y + x - rx);
+            double denominator = Math.max(Math.abs(y) + Math.abs(x) + Math.abs(rx), 1);
+
+            double frontLeftPower = (y + x + rx) / denominator;
+            double backLeftPower = (y - x + rx) / denominator;
+            double frontRightPower = (y - x - rx) / denominator;
+            double backRightPower = (y + x - rx) / denominator;
 
             leftFront.setPower(frontLeftPower);
             leftBack.setPower(backLeftPower);
