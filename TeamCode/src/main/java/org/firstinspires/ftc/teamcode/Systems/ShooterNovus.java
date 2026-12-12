@@ -8,7 +8,7 @@ import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 
-@Config
+
 public class ShooterNovus {
     private DcMotorEx motorLeft;
     private DcMotorEx motorRight;

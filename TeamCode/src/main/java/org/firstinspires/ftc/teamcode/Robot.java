@@ -9,8 +9,7 @@ import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.Servo;
 import org.firstinspires.ftc.teamcode.Systems.ShooterNovus;
 
-@Config
-@TeleOp
+
 public class Robot extends LinearOpMode {
 
     public static double TRANSFER_POWER = 1.0;
