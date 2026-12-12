@@ -1,6 +1,8 @@
 package org.firstinspires.ftc.teamcode;
 
+import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.config.Config;
+import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
@@ -15,12 +17,12 @@ public class Robot1 extends LinearOpMode {
     public static double TARGET_VELOCITY = 1500;
     public static double TURRET_POWER = 0.75;
     public static double TRANSFER_POWER = 1;
-    public static double TRANSFER_DIRECTION = 1;
 
 
     public static double kP = 0.001;
     public static double kI = 0.000;
     public static double kD = 0.0000;
+    public static double kF = 0.00035;
     public static int velocityTolerance = 25;
 
     private ElapsedTime timer;
@@ -78,6 +80,9 @@ public class Robot1 extends LinearOpMode {
 
         shooterPID = new PIDController(kP, kI, kD);
         timer = new ElapsedTime();
+        telemetry = new MultipleTelemetry(telemetry, FtcDashboard.getInstance().getTelemetry());
+
+        telemetry.update();
 
         waitForStart();
         timer.reset();
@@ -96,12 +101,10 @@ public class Robot1 extends LinearOpMode {
             double x = -gamepad1.left_stick_x;
             double rx = gamepad1.right_stick_x;
             double denominator = Math.max(Math.abs(y) + Math.abs(x) + Math.abs(rx), 1);
-
             leftFront.setPower((y + x + rx) / denominator);
             leftBack.setPower((y - x + rx) / denominator);
             rightFront.setPower((y - x - rx) / denominator);
             rightBack.setPower((y + x - rx) / denominator);
-
 
             if (gamepad1.triangle) {
                 if (!isShooting) {
@@ -143,6 +146,7 @@ public class Robot1 extends LinearOpMode {
             telemetry.addData("current velocity", currentVelocity);
             telemetry.addData("shooter power", shooterMotor.getPower());
             telemetry.addData("at target", Math.abs(TARGET_VELOCITY - currentVelocity) <= velocityTolerance);
+
             telemetry.update();
         }
     }

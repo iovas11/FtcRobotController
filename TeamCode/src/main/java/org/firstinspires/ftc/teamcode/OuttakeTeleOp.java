@@ -6,8 +6,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 
-@Config
-@TeleOp
+
 public class OuttakeTeleOp extends LinearOpMode {
 
     public static double OUTTAKE_POWER = 0.6;

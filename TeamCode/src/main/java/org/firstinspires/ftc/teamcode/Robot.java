@@ -1,4 +1,5 @@
 package org.firstinspires.ftc.teamcode;
+
 import com.acmerobotics.dashboard.config.Config;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
@@ -6,34 +7,17 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.Servo;
-import com.qualcomm.robotcore.util.ElapsedTime;
+import org.firstinspires.ftc.teamcode.Systems.ShooterNovus;
 
 @Config
-
 @TeleOp
 public class Robot extends LinearOpMode {
 
-    public static double SHOOTER_POWER = 0.75;
-    public static double TURRET_POWER = 0.75;
+    public static double TRANSFER_POWER = 1.0;
 
-    public static double TRANSFER_POWER = 1;
-
-    public static double TRANSFER_DIRECTION = 1;
-
-
-
-
-
-    public static double kP = 0.00;
-    public static double kI = 0.00;
-    public static double kD = 0.0000;
-    public static int velocityTolerance = 25;
-
-    private ElapsedTime timer;
+    private ShooterNovus shooter;
     private boolean isShooting = false;
 
-    private DcMotorEx shooterMotor;
-    private DcMotorEx turretMotor;
     private DcMotorEx intakeMotor;
     private DcMotorEx transferMotor;
     private Servo servoInel;
@@ -69,59 +53,37 @@ public class Robot extends LinearOpMode {
 
         transferMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         transferMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-
-        shooterMotor = hardwareMap.get(DcMotorEx.class, "MotorOuttake1");
-        turretMotor = hardwareMap.get(DcMotorEx.class, "MotorOuttake2");
-
         transferMotor.setDirection(DcMotorSimple.Direction.REVERSE);
 
-
-        shooterMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-        shooterMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-
-        turretMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-        turretMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-
-
-        timer = new ElapsedTime();
+        shooter = new ShooterNovus(hardwareMap);
 
         waitForStart();
 
         while (opModeIsActive()) {
-            double deltaTime = timer.seconds();
-            timer.reset();
+            shooter.periodic();
 
             double y = -gamepad1.left_stick_y;
             double x = -gamepad1.left_stick_x;
             double rx = gamepad1.right_stick_x;
 
-            double denominator = Math.max(Math.abs(y) + Math.abs(x) + Math.abs(rx), 1);
-
-            double frontLeftPower = (y + x + rx) / denominator;
-            double backLeftPower = (y - x + rx) / denominator;
-            double frontRightPower = (y - x - rx) / denominator;
-            double backRightPower = (y + x - rx) / denominator;
-
-            leftFront.setPower(frontLeftPower);
-            leftBack.setPower(backLeftPower);
-            rightFront.setPower(frontRightPower);
-            rightBack.setPower(backRightPower);
+            leftFront.setPower((y + x + rx) );
+            leftBack.setPower((y - x + rx) );
+            rightFront.setPower((y - x - rx) );
+            rightBack.setPower((y + x - rx) );
 
             if (gamepad1.triangle) {
-                if (!isShooting) {
-                    isShooting = true;
-                }
-                turretMotor.setPower(TURRET_POWER);
+                isShooting = true;
+                shooter.far();
+                shooter.opengate();
                 transferMotor.setPower(TRANSFER_POWER);
                 servoInel.setPosition(0.8);
-                intakeMotor.setPower(-1);
+                intakeMotor.setPower(-1.0);
             } else if (gamepad1.circle) {
                 isShooting = false;
-                turretMotor.setPower(0.0);
-                shooterMotor.setPower(0.0);
+                shooter.off();
                 transferMotor.setPower(0.0);
                 servoInel.setPosition(0.5);
-                intakeMotor.setPower(0);
+                intakeMotor.setPower(0.0);
             } else if (gamepad1.x) {
                 servoInel.setPosition(0.2);
             } else if (gamepad1.right_bumper) {
@@ -130,10 +92,9 @@ public class Robot extends LinearOpMode {
                 intakeMotor.setPower(1.0);
             }
 
-
-
-            telemetry.addData("Shooter Velocity", shooterMotor.getPower());
-            telemetry.addData("Turret Velocity", turretMotor.getPower());
+            telemetry.addData("shooter velocity", shooter.getVelocity());
+            telemetry.addData("target velocity", shooter.getTarget());
+            telemetry.addData("at target peed", shooter.atTarget());
             telemetry.update();
         }
     }
