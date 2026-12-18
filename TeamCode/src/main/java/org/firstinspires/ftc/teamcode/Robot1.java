@@ -11,19 +11,17 @@ import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
-@Config
-@TeleOp
+
 public class Robot1 extends LinearOpMode {
-    public static double TARGET_VELOCITY = 1500;
+    public static double TARGET_VELOCITY = 1400;
     public static double TURRET_POWER = 0.75;
-    public static double TRANSFER_POWER = 1;
+    public static double TRANSFER_POWER = -1;
 
 
-    public static double kP = 0.001;
+    public static double kP = 0.05;
     public static double kI = 0.000;
-    public static double kD = 0.0000;
-    public static double kF = 0.00035;
-    public static int velocityTolerance = 25;
+    public static double kD = 0.005;
+    public static int velocityTolerance = 15;
 
     private ElapsedTime timer;
     private PIDController shooterPID;
@@ -98,7 +96,7 @@ public class Robot1 extends LinearOpMode {
 
 
             double y = -gamepad1.left_stick_y;
-            double x = -gamepad1.left_stick_x;
+            double x = gamepad1.left_stick_x;
             double rx = gamepad1.right_stick_x;
             double denominator = Math.max(Math.abs(y) + Math.abs(x) + Math.abs(rx), 1);
             leftFront.setPower((y + x + rx) / denominator);

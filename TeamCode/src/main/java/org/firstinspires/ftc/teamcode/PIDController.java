@@ -9,6 +9,9 @@ public class PIDController {
     public double target;
     public double integral;
     public double previousError;
+    public double maxIntegral = 1.0;
+
+    private boolean firstRun = true;
 
     public PIDController(double kp, double ki, double kd) {
         this.kp = kp;
@@ -17,12 +20,14 @@ public class PIDController {
         this.target = 0.0;
         this.integral = 0.0 ;
         this.previousError = 0.0;
+
     }
 
     public void setTarget (double target) {
         this.target=target;
         this.integral = 0.0;
         this.previousError= 0.0;
+        this.firstRun = true;
     }
     public double calculateOutput(double currentValue , double deltaTime) {
         if (deltaTime <= 0) return 0.0;
