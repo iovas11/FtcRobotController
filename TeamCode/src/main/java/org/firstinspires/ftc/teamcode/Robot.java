@@ -14,7 +14,7 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 @Config
 @TeleOp
 public class Robot extends LinearOpMode {
-    public static double TARGET_VELOCITY = 1400;
+    public static double TARGET_VELOCITY = 1600;
     public static double TURRET_POWER = 0.75;
     public static double TRANSFER_POWER = -1;
     public static double kP = 0.05;
@@ -69,10 +69,10 @@ public class Robot extends LinearOpMode {
         shooterMotor = hardwareMap.get(DcMotorEx.class, "MotorOuttake1");
         turretMotor = hardwareMap.get(DcMotorEx.class, "MotorOuttake2");
 
-        shooterMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        shooterMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         shooterMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
 
-        turretMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        turretMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         turretMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
         shooterPID = new PIDController1(kP, kI, kD, kF);
