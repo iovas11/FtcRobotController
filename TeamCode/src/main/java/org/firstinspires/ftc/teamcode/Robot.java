@@ -10,8 +10,7 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.Servo;
 
-@Config
-@TeleOp
+
 public class Robot extends LinearOpMode {
     public static double TURRET_POWER = 0.75;
     public static double TRANSFER_POWER = -1;

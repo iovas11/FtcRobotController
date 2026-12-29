@@ -10,8 +10,9 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 
 @Config
-@TeleOp(name = "Measure Flywheel")
+@TeleOp
 public class TestbenchFlywheel extends LinearOpMode {
+
 
     public static double TEST_POWER = 0.20;
 
@@ -20,9 +21,7 @@ public class TestbenchFlywheel extends LinearOpMode {
     @Override
     public void runOpMode() {
 
-        turretMotor = hardwareMap.get(
-                DcMotorEx.class,
-                "MotorOuttake1"
+        turretMotor = hardwareMap.get(DcMotorEx.class, "MotorOuttake1"
         );
 
         turretMotor.setMode(
@@ -38,7 +37,6 @@ public class TestbenchFlywheel extends LinearOpMode {
                 FtcDashboard.getInstance().getTelemetry()
         );
 
-        telemetry.addLine("Ready to measure flywheel");
         telemetry.update();
 
         waitForStart();
@@ -50,7 +48,7 @@ public class TestbenchFlywheel extends LinearOpMode {
             double velocity = turretMotor.getVelocity();
 
             telemetry.addData("Test Power", TEST_POWER);
-            telemetry.addData("Velocity (ticks/sec)", velocity);
+            telemetry.addData("Velocity", velocity);
 
             telemetry.update();
         }
