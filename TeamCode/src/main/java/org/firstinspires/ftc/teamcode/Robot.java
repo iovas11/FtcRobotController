@@ -15,7 +15,15 @@ import com.qualcomm.robotcore.hardware.Servo;
 public class Robot extends LinearOpMode {
     public static double TURRET_POWER = 0.75;
     public static double TRANSFER_POWER = -1;
+    public static double TARGET_VELOCITY = 1800;
+    public static double kP = 0;
+    public static double kI = 0;
+    public static double kD = 0;
+    public static double kF = 0;
+
+    private PIDFController flywheelController;
     private boolean isShooting = false;
+    private boolean flywheelEnabled = false;
 
     private DcMotorEx shooterMotor;
     private DcMotorEx turretMotor;
@@ -44,6 +52,13 @@ public class Robot extends LinearOpMode {
         rightFront.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         leftBack.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         rightBack.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+
+        flywheelController = new PIDFController(
+                kP,
+                kI,
+                kD,
+                kF
+        );
 
         servoInel = hardwareMap.get(Servo.class, "servoInel");
 
@@ -83,14 +98,23 @@ public class Robot extends LinearOpMode {
             rightBack.setPower((y + x - rx) / denominator);
 
             if (gamepad1.triangle) {
-                turretMotor.setPower(0.65);
+
+                flywheelEnabled = true;
+
                 transferMotor.setPower(TRANSFER_POWER);
                 servoInel.setPosition(0.8);
                 intakeMotor.setPower(-1);
+
             } else if (gamepad1.circle) {
+
+                flywheelEnabled = false;
+
+                flywheelController.reset();
+
+                turretMotor.setPower(0);
+
                 isShooting = false;
-                turretMotor.setPower(0.0);
-                transferMotor.setPower(0.0);
+                transferMotor.setPower(0);
                 servoInel.setPosition(0.5);
                 intakeMotor.setPower(0);
             } else if (gamepad1.x) {
@@ -100,12 +124,46 @@ public class Robot extends LinearOpMode {
             } else if (gamepad1.left_bumper) {
                 intakeMotor.setPower(1.0);
             }
+            if (flywheelEnabled) {
+
+                flywheelController.setPIDF(kP, kI, kD, kF);
+
+                double currentVelocity = turretMotor.getVelocity();
+
+                double flywheelPower = flywheelController.update(
+                        TARGET_VELOCITY,
+                        currentVelocity
+                );
+
+                turretMotor.setPower(flywheelPower);
+
+                telemetry.addData("target velocity", TARGET_VELOCITY);
+                telemetry.addData("current velocity", currentVelocity);
+                telemetry.addData("flywheel power", flywheelPower);
+
+                telemetry.addData("velocity error", TARGET_VELOCITY - currentVelocity);
+
+            } else {
+                turretMotor.setPower(0);
+            }
+
+
+            flywheelController.setPIDF(kP, kI, kD, kF);
 
             double currentVelocity = turretMotor.getVelocity();
 
+            double flywheelPower = flywheelController.update(
+                    TARGET_VELOCITY,
+                    currentVelocity
+            );
 
+            turretMotor.setPower(flywheelPower);
+
+
+            telemetry.addData("target velocity", TARGET_VELOCITY);
             telemetry.addData("current velocity", currentVelocity);
-            telemetry.addData("shooter power", turretMotor.getPower());
+            telemetry.addData("flywheel power", flywheelPower);
+            telemetry.addData("velocity error", TARGET_VELOCITY - currentVelocity);
             telemetry.update();
         }
     }
